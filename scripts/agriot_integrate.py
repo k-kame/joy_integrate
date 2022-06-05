@@ -2,7 +2,7 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-# agriot_main
+# agriot_integrate
 # manual control node for turtlebot3 based robot "Agriot"
 ################################################################################
 
@@ -41,7 +41,7 @@ msg_wrong = """
 Wrong key is pushed
 """
 
-class agriot_main():
+class agriot_integrate():
     def __init__(self):
         self.sub_joy = rospy.Subscriber('/joy', Joy, self.callback)
         self.pub_vel = rospy.Publisher('cmd_vel_target', Twist, queue_size=10)
@@ -183,7 +183,7 @@ class agriot_main():
 
 if __name__=="__main__":
     # node の初期化
-    rospy.init_node('agriot_main', log_level=rospy.DEBUG)
-    agriot_main = agriot_main()
+    rospy.init_node('agriot_integrate', log_level=rospy.DEBUG)
+    agriot_integrate = agriot_integrate()
 
-    agriot_main.run()
+    agriot_integrate.run()
