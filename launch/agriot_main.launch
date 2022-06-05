@@ -5,6 +5,6 @@
     <!-- turtlebot3_teleop_key already has its own built in velocity smoother -->
     <node pkg="joy" name="joy_node" type="joy_node" />
 
-    <!-- agriot_manual の起動 -->
-    <node pkg="joy_ds4_cmdvel_normalized" name="joy_ds4_cmdvel_normalized" type="joy_ds4_cmdvel_normalized.py" output="screen" />
+    <!-- agriot_main の起動 -->
+    <node pkg="agriot_main" name="agriot_main" type="agriot_main.py" output="screen" />
 </launch>
