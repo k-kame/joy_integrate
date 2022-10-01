@@ -1,0 +1,10 @@
+<launch>
+    <!-- <arg name="model" default="$(env TURTLEBOT3_MODEL)" />
+    <param name="model" value="$(arg model)" /> -->
+
+    <!-- turtlebot3_teleop_key already has its own built in velocity smoother -->
+    <node pkg="joy" name="joy_node" type="joy_node" />
+
+    <!-- agriot_integrate の起動 -->
+    <node pkg="agriot_integrate" name="joy_integrate" type="joy_integrate.py" output="screen" />
+</launch>
