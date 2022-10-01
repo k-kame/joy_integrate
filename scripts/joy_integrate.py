@@ -2,8 +2,8 @@
 # -*- coding: utf-8 -*-
 
 ################################################################################
-# agriot_integrate
-# manual control node for turtlebot3 based robot "Agriot"
+# joy_integrate
+# analog control with Dual Shock 4
 ################################################################################
 
 import rospy, std_msgs
@@ -13,7 +13,7 @@ from sensor_msgs.msg import Joy
 DT = 10         # sleep rate [msec]
 T_INTWRVAL = 0.1  # interval for main loop [sec]
 
-pub_cmd_vel_target = Twist()
+pub_cmd_vel_ratio = Twist()
 
 BURGER_MAX_LIN_VEL = 0.22
 BURGER_MAX_ANG_VEL = 2.84
@@ -28,7 +28,7 @@ LIN_THRESHOLD = 0.65
 ANG_THRESHOLD = 0.65
 
 msg = """
-Control Your TurtleBot3 by dual shock!
+Analog control with Dual Shock 4
 ---------------------------
 key assigns:
 
@@ -41,18 +41,18 @@ msg_wrong = """
 Wrong key is pushed
 """
 
-class agriot_integrate():
+class joy_integrate():
     def __init__(self):
         self.sub_joy = rospy.Subscriber('/joy', Joy, self.callback)
-        self.pub_vel = rospy.Publisher('cmd_vel_target', Twist, queue_size=10)
+        self.pub_vel_ratio = rospy.Publisher('cmd_vel_ratio', Twist, queue_size=10)
 
-        self.turtlebot3_model = rospy.get_param("model", "burger")
+        # self.turtlebot3_model = rospy.get_param("model", "burger")
 
         # self.status = 0
-        self.target_linear_vel   = 0.0
-        self.target_angular_vel  = 0.0
-        self.control_linear_vel  = 0.0
-        self.control_angular_vel = 0.0
+        self.linear_vel_ratio   = 0.0
+        self.angular_vel_ratio  = 0.0
+        # self.control_linear_vel  = 0.0
+        # self.control_angular_vel = 0.0
 
         print(msg)
 
@@ -85,33 +85,33 @@ class agriot_integrate():
 
         # stop or neutral
         if button_l2 == 1 or sum_axes == 0:
-            self.target_linear_vel   = 0.0
-            self.control_linear_vel  = 0.0
-            self.target_angular_vel  = 0.0
-            self.control_angular_vel = 0.0
+            self.linear_vel_ratio   = 0.0
+            self.angular_vel_ratio  = 0.0
+            # self.control_linear_vel  = 0.0
+            # self.control_angular_vel = 0.0
         else:
-            self.target_linear_vel = self.calc_vels(analog_left_fb)
-            self.target_angular_vel = self.calc_ang(analog_right_lr)
+            self.linear_vel_ratio = self.calc_vels(analog_left_fb)
+            self.angular_vel_ratio = self.calc_ang(analog_right_lr)
 
         # if self.status == 20 :
         #     print(msg)
         #     self.status = 0
 
-        # pub_cmd_vel_target = Twist()
+        # pub_cmd_vel_ratio = Twist()
 
-        # self.control_linear_vel = self.makeSimpleProfile(self.control_linear_vel, self.target_linear_vel, (LIN_VEL_STEP_SIZE/2.0))
+        # self.control_linear_vel = self.makeSimpleProfile(self.control_linear_vel, self.linear_vel_ratio, (LIN_VEL_STEP_SIZE/2.0))
         # twist.linear.x = self.control_linear_vel
-        pub_cmd_vel_target.linear.x = self.target_linear_vel
-        pub_cmd_vel_target.linear.y = 0.0
-        pub_cmd_vel_target.linear.z = 0.0
+        pub_cmd_vel_ratio.linear.x = self.linear_vel_ratio
+        pub_cmd_vel_ratio.linear.y = 0.0
+        pub_cmd_vel_ratio.linear.z = 0.0
 
-        # self.control_angular_vel = self.makeSimpleProfile(self.control_angular_vel, self.target_angular_vel, (ANG_VEL_STEP_SIZE/2.0))
-        pub_cmd_vel_target.angular.x = 0.0
-        pub_cmd_vel_target.angular.y = 0.0
-        pub_cmd_vel_target.angular.z = self.target_angular_vel
+        # self.control_angular_vel = self.makeSimpleProfile(self.control_angular_vel, self.angular_vel_ratio, (ANG_VEL_STEP_SIZE/2.0))
+        pub_cmd_vel_ratio.angular.x = 0.0
+        pub_cmd_vel_ratio.angular.y = 0.0
+        pub_cmd_vel_ratio.angular.z = self.angular_vel_ratio
         # twist.angular.z = self.control_angular_vel
 
-        # self.pub_vel.publish(twist)
+        # self.pub_vel_ratio.publish(twist)
 
     def calc_vels(self, analog_fb):
         vel = analog_fb * BURGER_MAX_LIN_VEL
@@ -121,8 +121,8 @@ class agriot_integrate():
         ang = analog_lr * BURGER_MAX_ANG_VEL
         return ang
 
-    # def vels(self, target_linear_vel, target_angular_vel):
-    #     return "currently:\tlinear vel %s\t angular vel %s " % (target_linear_vel,target_angular_vel)
+    # def vels(self, linear_vel_ratio, angular_vel_ratio):
+    #     return "currently:\tlinear vel %s\t angular vel %s " % (linear_vel_ratio,angular_vel_ratio)
 
     # def makeSimpleProfile(self, output, input, slop):
     #     if input > output:
@@ -175,7 +175,7 @@ class agriot_integrate():
                 # --------------------
                 # ここに命令を書く
                 # --------------------
-                self.pub_vel.publish(pub_cmd_vel_target)
+                self.pub_vel_ratio.publish(pub_cmd_vel_ratio)
                 # --------------------               
 
             rate.sleep()
@@ -183,7 +183,7 @@ class agriot_integrate():
 
 if __name__=="__main__":
     # node の初期化
-    rospy.init_node('agriot_integrate', log_level=rospy.DEBUG)
-    agriot_integrate = agriot_integrate()
+    rospy.init_node('joy_integrate', log_level=rospy.DEBUG)
+    joy_integrate = joy_integrate()
 
-    agriot_integrate.run()
+    joy_integrate.run()
