@@ -15,8 +15,8 @@ T_INTWRVAL = 0.1  # interval for main loop [sec]
 
 pub_cmd_vel_ratio = Twist()
 
-BURGER_MAX_LIN_VEL = 0.22
-BURGER_MAX_ANG_VEL = 2.84
+# BURGER_MAX_LIN_VEL = 0.22
+# BURGER_MAX_ANG_VEL = 2.84
 
 # WAFFLE_MAX_LIN_VEL = 0.26
 # WAFFLE_MAX_ANG_VEL = 1.82
@@ -24,8 +24,8 @@ BURGER_MAX_ANG_VEL = 2.84
 # LIN_VEL_STEP_SIZE = 0.01
 # ANG_VEL_STEP_SIZE = 0.1
 
-LIN_THRESHOLD = 0.65
-ANG_THRESHOLD = 0.65
+# LIN_THRESHOLD = 0.65
+# ANG_THRESHOLD = 0.65
 
 msg = """
 Analog control with Dual Shock 4
