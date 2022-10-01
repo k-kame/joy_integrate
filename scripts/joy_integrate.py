@@ -90,8 +90,11 @@ class joy_integrate():
             # self.control_linear_vel  = 0.0
             # self.control_angular_vel = 0.0
         else:
-            self.linear_vel_ratio = self.calc_vels(analog_left_fb)
-            self.angular_vel_ratio = self.calc_ang(analog_right_lr)
+            # self.linear_vel_ratio = self.calc_vels(analog_left_fb)
+            # self.angular_vel_ratio = self.calc_ang(analog_right_lr)
+            self.linear_vel_ratio  = analog_left_fb
+            self.angular_vel_ratio = analog_right_lr
+
 
         # if self.status == 20 :
         #     print(msg)
@@ -113,13 +116,13 @@ class joy_integrate():
 
         # self.pub_vel_ratio.publish(twist)
 
-    def calc_vels(self, analog_fb):
-        vel = analog_fb * BURGER_MAX_LIN_VEL
-        return vel
+    # def calc_vels(self, analog_fb):
+    #     vel = analog_fb * BURGER_MAX_LIN_VEL
+    #     return vel
 
-    def calc_ang(self, analog_lr):
-        ang = analog_lr * BURGER_MAX_ANG_VEL
-        return ang
+    # def calc_ang(self, analog_lr):
+    #     ang = analog_lr * BURGER_MAX_ANG_VEL
+    #     return ang
 
     # def vels(self, linear_vel_ratio, angular_vel_ratio):
     #     return "currently:\tlinear vel %s\t angular vel %s " % (linear_vel_ratio,angular_vel_ratio)
