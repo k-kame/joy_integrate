@@ -6,5 +6,5 @@
     <node pkg="joy" name="joy_node" type="joy_node" />
 
     <!-- agriot_integrate の起動 -->
-    <node pkg="agriot_integrate" name="joy_integrate" type="joy_integrate.py" output="screen" />
+    <node pkg="joy_integrate" name="joy_integrate" type="joy_integrate.py" output="screen" />
 </launch>
